@@ -1,0 +1,185 @@
+/* Reset e variáveis */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --netflix-red: #fff;
+    --netflix-black: #000000;
+    --netflix-dark-gray: #141414;
+    --netflix-gray: #808080;
+    --netflix-light-gray: #B3B3B3;
+    --netflix-white: #FFFFFF;
+    --netflix-transition: all 0.3s ease;
+}
+
+/* Corpo e fundo */
+body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background-color: var(--netflix-black);
+    color: var(--netflix-white);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image: linear-gradient(180deg, rgba(0,0,0,0.8) 0%, rgba(20,20,20,1) 100%);
+}
+
+/* Container principal */
+main {
+    max-width: 1200px;
+    width: 100%;
+    padding: 2rem;
+    text-align: center;
+}
+
+/* Header e título */
+header {
+    margin-bottom: 3rem;
+}
+
+h1 {
+    font-size: 3.5rem;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+    color: var(--netflix-white);
+}
+
+h1::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: var(--netflix-red);
+    margin: 1rem auto 0;
+    border-radius: 2px;
+}
+
+/* Seção de perfis */
+.profiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    max-width: 800px;
+    margin: 0 auto;
+    justify-items: center;
+}
+
+/* Estilos dos perfis */
+.profile {
+    cursor: pointer;
+    transition: var(--netflix-transition);
+    border-radius: 8px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid transparent;
+    padding: 1rem;
+    width: 100%;
+    max-width: 200px;
+}
+
+.profile:hover {
+    transform: scale(1.05);
+    border-color: var(--netflix-red);
+    background: rgba(229, 9, 20, 0.1);
+    box-shadow: 0 8px 25px rgba(229, 9, 20, 0.3);
+}
+
+.profile img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--netflix-gray);
+    transition: var(--netflix-transition);
+    margin-bottom: 1rem;
+}
+
+.profile:hover img {
+    border-color: var(--netflix-red);
+    box-shadow: 0 0 20px rgba(229, 9, 20, 0.5);
+}
+
+.profile figcaption {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--netflix-light-gray);
+    transition: var(--netflix-transition);
+}
+
+.profile:hover figcaption {
+    color: var(--netflix-white);
+    text-shadow: 0 0 10px rgba(229, 9, 20, 0.5);
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2.5rem;
+    }
+
+    .profiles {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .profile {
+        max-width: 250px;
+    }
+
+    .profile img {
+        width: 100px;
+        height: 100px;
+    }
+}
+
+@media (max-width: 480px) {
+    main {
+        padding: 1rem;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .profile {
+        padding: 0.75rem;
+    }
+
+    .profile img {
+        width: 80px;
+        height: 80px;
+    }
+
+    .profile figcaption {
+        font-size: 1rem;
+    }
+}
+
+/* Animações suaves */
+.profile {
+    animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.profile:nth-child(1) { animation-delay: 0.1s; }
+.profile:nth-child(2) { animation-delay: 0.2s; }
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Foco para acessibilidade */
+.profile:focus {
+    outline: 2px solid var(--netflix-red);
+    outline-offset: 4px;
+}

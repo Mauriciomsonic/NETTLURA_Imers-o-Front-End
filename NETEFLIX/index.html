@@ -1,0 +1,845 @@
+<!--
+    PÁGINA DE SELEÇÃO DE PERFIS INSPIRADA NA NETFLIX
+    ==================================================
+
+    Esta página simula a tela de seleção de perfis da Netflix,
+    com design responsivo e interativo.
+
+    Estrutura:
+    - HTML semântico com elementos apropriados
+    - CSS incorporado para evitar problemas de CORS
+    - Layout responsivo para mobile e desktop
+    - Animações e efeitos hover
+-->
+
+<!-- DOCTYPE declara que este é um documento HTML5 -->
+<!DOCTYPE html>
+<!-- Elemento raiz da página, com idioma definido como português brasileiro -->
+<html lang="pt-br">
+<head>
+    <!-- Define a codificação de caracteres como UTF-8 para suportar caracteres especiais -->
+    <meta charset="UTF-8">
+    <!-- Configura a viewport para dispositivos móveis, garantindo responsividade -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Descrição da página para motores de busca e compartilhamento -->
+    <meta name="description" content="Selecione um perfil para continuar assistindo na Netflix">
+    <!-- Define a cor do tema para navegadores móveis (barra de status) -->
+    <meta name="theme-color" content="#000000">
+    <!-- Título da página que aparece na aba do navegador -->
+    <title>Netflix - Selecione um Perfil</title>
+
+    <!-- Estilos CSS incorporados diretamente no HTML para evitar problemas de CORS -->
+    <style>
+        /*
+        ============================================
+        RESET E VARIÁVEIS CSS
+        ============================================
+        */
+
+        /* Reset CSS: Remove margens e paddings padrão de todos os elementos */
+        /* box-sizing: border-box faz com que padding e border sejam incluídos na largura/altura total */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Variáveis CSS personalizadas para cores e transições da Netflix */
+        /* Facilita a manutenção e consistência das cores */
+        :root {
+            /* Tema Dark (padrão) */
+            --bg-primary: #000000;
+            --bg-secondary: #141414;
+            --bg-tertiary: #2c2c2c;
+            --text-primary: #FFFFFF;
+            --text-secondary: #B3B3B3;
+            --text-muted: #808080;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --card-bg: rgba(255, 255, 255, 0.08);
+            --card-hover: rgba(229, 9, 20, 0.15);
+            --shadow-color: rgba(0, 0, 0, 0.5);
+            --netflix-red: #E50914;
+            --netflix-transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Tema light - ajustes específicos */
+        [data-theme="light"] {
+            --bg-primary: #f5f5f5;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #f8f8f8;
+            --text-primary: #141414;
+            --text-secondary: #666666;
+            --text-muted: #999999;
+            --border-color: rgba(0, 0, 0, 0.1);
+            --card-bg: rgba(0, 0, 0, 0.05);
+            --card-hover: rgba(229, 9, 20, 0.1);
+            --shadow-color: rgba(0, 0, 0, 0.1);
+            --netflix-red: #E50914;
+        }
+
+        /* Tema light - título */
+        [data-theme="light"] h1 {
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Tema light - perfis */
+        [data-theme="light"] .profile:hover {
+            background: var(--card-hover);
+        }
+
+        /* Tema light - linha decorativa */
+        [data-theme="light"] h1::after {
+            background: linear-gradient(90deg, var(--netflix-red), #ff9999);
+        }
+
+        /*
+        ============================================
+        ESTILOS DO CORPO E FUNDO
+        ============================================
+        */
+
+        /* Estiliza o corpo da página */
+        body {
+            /* Fonte similar à Netflix (Helvetica Neue como primeira opção) */
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            /* Fundo usando variável CSS */
+            background-color: var(--bg-primary);
+            /* Texto usando variável CSS */
+            color: var(--text-primary);
+            /* Altura mínima de 100% da viewport para centralização */
+            min-height: 100vh;
+            /* Flexbox para centralizar o conteúdo vertical e horizontalmente */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* Gradiente mais sofisticado com efeito de profundidade */
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 50%, var(--bg-primary) 100%);
+            /* Adiciona uma textura sutil */
+            background-attachment: fixed;
+            /* Efeito de blur no fundo para destacar o conteúdo */
+            backdrop-filter: blur(1px);
+            /* Transição suave para mudança de tema */
+            transition: var(--netflix-transition);
+        }
+
+        /*
+        ============================================
+        CONTAINER PRINCIPAL
+        ============================================
+        */
+
+        /* Estiliza o elemento main (container principal do conteúdo) */
+        main {
+            /* Largura máxima para telas grandes */
+            max-width: 1400px;
+            /* Largura total em telas menores */
+            width: 100%;
+            /* Espaçamento interno otimizado */
+            padding: 3rem 2rem;
+            /* Centraliza o texto dentro do main */
+            text-align: center;
+            /* Adiciona um leve blur no fundo do container */
+            background: rgba(0, 0, 0, 0.3);
+            /* Bordas arredondadas sutis */
+            border-radius: 16px;
+            /* Sombra para dar profundidade */
+            box-shadow: 0 20px 40px var(--shadow-color);
+            /* Margem para dar espaço ao redor */
+            margin: 2rem;
+            /* Animação de entrada suave */
+            animation: slideIn 0.8s ease-out;
+            /* Transição para mudança de tema */
+            transition: var(--netflix-transition);
+        }
+
+        /* Tema light - container mais claro */
+        [data-theme="light"] main {
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Animação de entrada do container principal */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /*
+        ============================================
+        CABEÇALHO E TÍTULO
+        ============================================
+        */
+
+        /* Estiliza o cabeçalho da página */
+        header {
+            /* Margem inferior otimizada */
+            margin-bottom: 4rem;
+            /* Posição relativa para o botão */
+            position: relative;
+        }
+
+        /* Botão de alternância de tema */
+        .theme-toggle {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: var(--netflix-transition);
+            z-index: 10;
+        }
+
+        .theme-toggle:hover {
+            background: var(--card-hover);
+            border-color: var(--netflix-red);
+            transform: scale(1.1);
+            box-shadow: 0 4px 12px var(--shadow-color);
+        }
+
+        .theme-icon {
+            transition: var(--netflix-transition);
+            transform-origin: center;
+        }
+
+        /* Tema light - botão */
+        [data-theme="light"] .theme-toggle {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        [data-theme="light"] .theme-toggle:hover {
+            background: rgba(229, 9, 20, 0.1);
+        }
+
+        /* Estiliza o título principal H1 */
+        h1 {
+            /* Tamanho grande da fonte (3.5rem = 56px) */
+            font-size: 3.5rem;
+            /* Peso da fonte normal (não negrito) */
+            font-weight: 300;
+            /* Espaçamento entre letras reduzido para estilo Netflix */
+            letter-spacing: -0.02em;
+            /* Margem inferior para separar da linha decorativa */
+            margin-bottom: 1.5rem;
+            /* Cor usando variável CSS */
+            color: var(--text-primary);
+            /* Adiciona um leve brilho */
+            text-shadow: 0 2px 4px var(--shadow-color);
+            /* Animação de fade in */
+            animation: fadeInTitle 1s ease-out 0.3s both;
+        }
+
+        /* Animação do título */
+        @keyframes fadeInTitle {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Pseudo-elemento ::after para criar uma linha decorativa vermelha abaixo do título */
+        h1::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--netflix-red), #ff6b6b);
+            margin: 1rem auto 0;
+            border-radius: 2px;
+            /* Animação da linha */
+            animation: expandLine 1.2s ease-out 0.6s both;
+        }
+
+        /* Animação da linha decorativa */
+        @keyframes expandLine {
+            from {
+                width: 0;
+            }
+            to {
+                width: 80px;
+            }
+        }
+
+        /*
+        ============================================
+        SEÇÃO DE PERFIS
+        ============================================
+        */
+
+        /* Container que agrupa todos os perfis */
+        .profiles {
+            /* Container da área de perfis, agora com semântica de listas */
+            width: 100%;
+            text-align: center;
+            /* Animação de entrada */
+            animation: fadeInProfiles 1s ease-out 0.8s both;
+        }
+
+        /* Animação dos perfis */
+        @keyframes fadeInProfiles {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .profiles ul,
+        .profiles ol {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .profiles ul {
+            display: block;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .profiles ol {
+            display: grid;
+            /* Grid inteligente: 4 colunas em telas grandes, 2 em médias, 1 em pequenas */
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2.5rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            justify-items: center;
+            padding: 0;
+            /* Adiciona um espaçamento extra nas laterais */
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+
+        .profiles ol li {
+            width: 100%;
+            /* Animação de entrada escalonada */
+            animation: slideInProfile 0.6s ease-out both;
+        }
+
+        /* Animação individual dos perfis */
+        @keyframes slideInProfile {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /*
+        ============================================
+        ESTILOS INDIVIDUAIS DOS PERFIS
+        ============================================
+        */
+
+        /* Estiliza cada perfil individual (elemento figure) */
+        .profile {
+            /* Cursor de ponteiro para indicar que é clicável */
+            cursor: pointer;
+            /* Transição suave para todos os efeitos hover */
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            /* Cantos arredondados */
+            border-radius: 12px;
+            /* Esconde overflow para manter cantos arredondados */
+            overflow: hidden;
+            /* Fundo semi-transparente usando variável CSS */
+            background: var(--card-bg);
+            /* Borda transparente inicialmente */
+            border: 2px solid transparent;
+            /* Espaçamento interno otimizado */
+            padding: 1.5rem 1rem;
+            /* Largura total do container */
+            width: 100%;
+            /* Largura máxima de cada perfil */
+            max-width: 220px;
+            /* Sombra sutil para dar profundidade */
+            box-shadow: 0 4px 12px var(--shadow-color);
+            /* Efeito de hover mais sofisticado */
+            position: relative;
+        }
+
+        /* Efeitos quando o mouse passa sobre o perfil */
+        .profile:hover {
+            /* Leve aumento de escala para efeito de destaque */
+            transform: translateY(-8px) scale(1.05);
+            /* Borda com gradiente */
+            border: 2px solid transparent;
+            border-image: linear-gradient(135deg, var(--netflix-red), #ff6b6b) 1;
+            /* Fundo mais destacado */
+            background: var(--card-hover);
+            /* Sombra mais pronunciada */
+            box-shadow: 0 12px 24px rgba(229, 9, 20, 0.3);
+        }
+
+        /* Pseudo-elemento para efeito de brilho no hover */
+        .profile::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+        }
+
+        .profile:hover::before {
+            opacity: 1;
+        }
+
+        /* Estiliza as imagens dos perfis */
+        .profile img {
+            /* Largura e altura fixas para manter proporção circular */
+            width: 130px;
+            height: 130px;
+            /* Forma circular */
+            border-radius: 50%;
+            /* Ajusta a imagem para cobrir todo o espaço sem distorcer */
+            object-fit: cover;
+            /* Borda branca com gradiente sutil */
+            border: 3px solid transparent;
+            border-image: linear-gradient(135deg, var(--text-primary), rgba(255, 255, 255, 0.4)) 1;
+            /* Transição suave */
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            /* Espaçamento inferior para separar da legenda */
+            margin-bottom: 1.5rem;
+            /* Sombra sutil */
+            box-shadow: 0 4px 8px var(--shadow-color);
+        }
+
+        /* Tema light - borda da imagem */
+        [data-theme="light"] .profile img {
+            border-image: linear-gradient(135deg, var(--text-primary), rgba(0, 0, 0, 0.2)) 1;
+        }
+
+        /* Efeitos nas imagens quando o mouse passa sobre o perfil */
+        .profile:hover img {
+            /* Borda com gradiente vermelho */
+            border-image: linear-gradient(135deg, var(--netflix-red), #ff6b6b) 1;
+            /* Leve aumento de escala */
+            transform: scale(1.1);
+            /* Sombra mais pronunciada */
+            box-shadow: 0 8px 16px rgba(229, 9, 20, 0.4);
+        }
+
+        /* Estiliza as legendas dos perfis (figcaption) */
+        .profile figcaption {
+            /* Tamanho da fonte otimizado */
+            font-size: 1.3rem;
+            /* Peso da fonte médio */
+            font-weight: 500;
+            /* Cor usando variável CSS */
+            color: var(--text-secondary);
+            /* Transição suave */
+            transition: all 0.3s ease;
+            /* Espaçamento para melhor legibilidade */
+            line-height: 1.4;
+            /* Texto em maiúsculo para estilo Netflix */
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Efeitos nas legendas quando o mouse passa sobre o perfil */
+        .profile:hover figcaption {
+            /* Cor branca para destaque */
+            color: var(--text-primary);
+            /* Brilho vermelho no texto */
+            text-shadow: 0 0 15px rgba(229, 9, 20, 0.6);
+            /* Leve aumento de tamanho */
+            transform: scale(1.05);
+        }
+
+        /*
+        ============================================
+        RESPONSIVIDADE (MEDIA QUERIES)
+        ============================================
+        */
+
+        /* Telas muito grandes (desktop wide) */
+        @media (min-width: 1400px) {
+            .profiles ol {
+                grid-template-columns: repeat(4, 1fr);
+                max-width: 1200px;
+                gap: 3rem;
+            }
+            .profile {
+                max-width: 250px;
+            }
+            .profile img {
+                width: 150px;
+                height: 150px;
+            }
+        }
+
+        /* Telas grandes (desktop) */
+        @media (max-width: 1199px) {
+            .profiles ol {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 2rem;
+            }
+            .profile {
+                max-width: 200px;
+            }
+        }
+
+        /* Telas médias (tablets landscape) */
+        @media (max-width: 1023px) {
+            h1 {
+                font-size: 3rem;
+            }
+            .profiles ol {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+                max-width: 600px;
+            }
+            .profile {
+                max-width: 220px;
+            }
+            .profile img {
+                width: 120px;
+                height: 120px;
+            }
+        }
+
+        /* Tablets (portrait) */
+        @media (max-width: 767px) {
+            main {
+                padding: 2rem 1rem;
+                margin: 1rem;
+            }
+            h1 {
+                font-size: 2.5rem;
+            }
+            .profiles ol {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+                max-width: 300px;
+            }
+            .profile {
+                max-width: 250px;
+                padding: 1.5rem 1rem;
+            }
+            .profile img {
+                width: 110px;
+                height: 110px;
+            }
+            .profile figcaption {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* Celulares */
+        @media (max-width: 479px) {
+            main {
+                padding: 1.5rem 0.5rem;
+                margin: 0.5rem;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            .profiles ol {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+                max-width: 280px;
+            }
+            .profile {
+                max-width: 220px;
+                padding: 1rem 0.5rem;
+            }
+            .profile img {
+                width: 100px;
+                height: 100px;
+            }
+            .profile figcaption {
+                font-size: 1rem;
+            }
+        }
+
+        /* Celulares compactos */
+        @media (max-width: 319px) {
+            body {
+                font-size: 14px;
+            }
+            main {
+                padding: 1rem 0.25rem;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+            .profile img {
+                width: 90px;
+                height: 90px;
+            }
+            .profile figcaption {
+                font-size: 0.9rem;
+            }
+            .profiles ol {
+                gap: 0.75rem;
+            }
+        }
+
+        /*
+        ============================================
+        ANIMAÇÕES E EFEITOS
+        ============================================
+        */
+
+        /* Animação de entrada para todos os perfis */
+        .profile {
+            /* Animação fadeInUp com duração de 0.6s */
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        /* Atraso na animação para o primeiro perfil */
+        .profile:nth-child(1) {
+            animation-delay: 0.2s;
+        }
+
+        /* Atraso na animação para o segundo perfil */
+        .profile:nth-child(2) {
+            animation-delay: 0.4s;
+        }
+
+        /* Atraso na animação para o terceiro perfil */
+        .profile:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+
+        /* Atraso na animação para o quarto perfil */
+        .profile:nth-child(4) {
+            animation-delay: 0.8s;
+        }
+
+        /* Define a animação fadeInUp (aparecer deslizando para cima) */
+        @keyframes fadeInUp {
+            /* Estado inicial: opacidade 0 e deslocamento para baixo */
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            /* Estado final: opacidade 1 e posição normal */
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /*
+        ============================================
+        ACESSIBILIDADE
+        ============================================
+        */
+
+        /* Estilo de foco para navegação por teclado */
+        .profile:focus {
+            outline: none;
+            border: 2px solid var(--netflix-red);
+            box-shadow: 0 0 0 4px rgba(229, 9, 20, 0.3);
+            transform: translateY(-4px) scale(1.02);
+        }
+
+        /* Animações suaves */
+        .profile {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .profile:nth-child(1) { animation-delay: 0.1s; }
+        .profile:nth-child(2) { animation-delay: 0.2s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Foco para acessibilidade */
+        .profile:focus {
+            outline: 2px solid var(--netflix-red);
+            outline-offset: 4px;
+        }
+    </style>
+</head>
+
+<!-- Corpo da página - contém todo o conteúdo visível -->
+<body>
+    <!-- Container principal semântico - representa o conteúdo principal da página -->
+    <main role="main" aria-label="Seleção de perfis">
+        <!-- Cabeçalho da página - agrupa o título principal -->
+        <header>
+            <!-- Botão de alternância de tema -->
+            <button id="theme-toggle" class="theme-toggle" aria-label="Alternar entre tema claro e escuro" title="Alternar tema">
+                <span class="theme-icon">🌙</span>
+            </button>
+            <!-- Título principal da página -->
+            <h1>Quem está assistindo?</h1>
+        </header>
+
+        <!-- Seção que agrupa os perfis disponíveis -->
+        <section class="profiles" aria-label="Lista de perfis disponíveis">
+            <ul>
+                <li>
+                    <ol>
+                        <li>
+                            <a href="./catalogo/catalogo.html" target="_self" data-perfil-nome="Mestre Mauricio" data-perfil-imagem="../assets/capa projeto.jpg">
+                            <figure class="profile">
+                                <img src="assets/capa projeto.jpg" alt="relevo circular em argila gótica de uma figura encapuzada e melancólica segurando o logotipo da Alura com o texto PROJETO FRONT END entre símbolos de programação.">
+                                <figcaption>Mestre Mauricio</figcaption>
+                            </figure>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="./catalogo/catalogo.html" target="_self" data-perfil-nome="Sabio Senior" data-perfil-imagem="../assets/capa projeto 2.png">
+                            <figure class="profile">
+                                <img src="assets/capa projeto 2.png" alt="Um senhor da terceira idade trabalha em um ambiente dark com o logotipo da Alura ao fundo, cercado por livros de JavaScript e React enquanto desenvolve um projeto de front-end">
+                                <figcaption>Sabio Senior</figcaption>
+                            </figure>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="./catalogo/catalogo.html" target="_self" data-perfil-nome="Aluna Expert" data-perfil-imagem="../assets/aluna expert.jpg">
+                            <figure class="profile">
+                                <img src="assets/aluna expert.jpg" alt="Uma aluna especialista em tecnologia, representando conhecimento avançado em desenvolvimento web e programação">
+                                <figcaption>Aluna Expert</figcaption>
+                            </figure>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="./catalogo/catalogo.html" target="_self" data-perfil-nome="Cyber Expert" data-perfil-imagem="../assets/Cyber expert.jpg">
+                            <figure class="profile">
+                                <img src="assets/Cyber expert.jpg" alt="Um especialista em cibersegurança, simbolizando proteção e expertise em segurança digital">
+                                <figcaption>Cyber Expert</figcaption>
+                            </figure>
+                            </a>
+                        </li>
+                    </ol>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- JavaScript para funcionalidade de dark/light mode -->
+    <script>
+        // Classe para gerenciar o tema
+        class ThemeManager {
+            constructor() {
+                this.themeToggle = document.getElementById('theme-toggle');
+                this.themeIcon = document.querySelector('.theme-icon');
+                this.html = document.documentElement;
+
+                this.init();
+            }
+
+            init() {
+                // Verificar tema salvo no localStorage
+                const savedTheme = localStorage.getItem('theme');
+
+                // Verificar preferência do sistema se não há tema salvo
+                if (!savedTheme) {
+                    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                    this.setTheme(prefersDark ? 'dark' : 'light');
+                } else {
+                    this.setTheme(savedTheme);
+                }
+
+                // Adicionar event listener para o botão
+                this.themeToggle.addEventListener('click', () => this.toggleTheme());
+
+                // Escutar mudanças na preferência do sistema
+                window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+                    if (!localStorage.getItem('theme')) {
+                        this.setTheme(e.matches ? 'dark' : 'light');
+                    }
+                });
+            }
+
+            setTheme(theme) {
+                this.html.setAttribute('data-theme', theme);
+                localStorage.setItem('theme', theme);
+                this.updateToggleButton(theme);
+            }
+
+            toggleTheme() {
+                const currentTheme = this.html.getAttribute('data-theme');
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                this.setTheme(newTheme);
+            }
+
+            updateToggleButton(theme) {
+                // Adicionar animação de rotação ao ícone
+                this.themeIcon.style.transform = 'rotate(360deg)';
+                setTimeout(() => {
+                    if (theme === 'dark') {
+                        this.themeIcon.textContent = '🌙';
+                    } else {
+                        this.themeIcon.textContent = '☀️';
+                    }
+                    this.themeIcon.style.transform = 'rotate(0deg)';
+                }, 150);
+            }
+        }
+
+        // Inicializar o gerenciador de tema quando o DOM estiver carregado
+        document.addEventListener('DOMContentLoaded', () => {
+            new ThemeManager();
+        });
+    </script>
+    <script src="js/index.js"></script>
+</body>
+</html>
+
+<!--
+    ============================================
+    COMO USAR ESTA PÁGINA
+    ============================================
+
+    1. Abra o arquivo index.html diretamente no navegador
+       (clique duplo no arquivo ou arraste para o navegador)
+
+    2. A página simula a tela de seleção de perfis da Netflix
+
+    3. Funcionalidades:
+       - Design responsivo (funciona em desktop, tablet e mobile)
+       - Efeitos hover nos perfis (escala, brilho vermelho)
+       - Animações de entrada suaves
+       - Acessibilidade com navegação por teclado
+
+    4. Estrutura do projeto:
+       - index.html (este arquivo)
+       - assets/ (pasta com imagens dos perfis)
+
+    5. Tecnologias utilizadas:
+       - HTML5 semântico
+       - CSS3 com variáveis, flexbox, grid e animações
+       - Design inspirado na Netflix
+       - Totalmente responsivo e acessível
+-->
